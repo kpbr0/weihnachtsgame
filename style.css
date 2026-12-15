@@ -1,0 +1,394 @@
+/* Kiki und das Geheimnis von Hotel Ela – Handy-Hochformat */
+:root {
+  --nacht: #1b1230;
+  --nacht2: #2a1d48;
+  --papier: #f6ecd4;
+  --papier2: #ecdcb8;
+  --braun: #6b4a2a;
+  --braun-dunkel: #3e2a16;
+  --rot: #b8322a;
+  --gruen: #2e7d4f;
+  --gold: #f0c04a;
+  --text: #2a1d10;
+  --oben: env(safe-area-inset-top, 0px);
+  --unten: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--nacht); color: var(--text); overflow: hidden; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px; line-height: 1.4;
+  touch-action: manipulation;
+  -webkit-user-select: none; user-select: none;
+  -webkit-text-size-adjust: 100%;
+}
+input, textarea { -webkit-user-select: text; user-select: text; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+[hidden] { display: none !important; }
+
+#app { position: fixed; inset: 0; display: flex; flex-direction: column; max-width: 520px; margin: 0 auto; background: var(--nacht); }
+
+/* ---------- Kopfleiste ---------- */
+#leiste {
+  display: flex; align-items: center; gap: 10px;
+  padding: calc(8px + var(--oben)) 12px 8px;
+  background: var(--braun-dunkel); color: var(--papier);
+  border-bottom: 3px solid #000;
+  font-weight: 700;
+}
+#leiste-figur { flex: 1; font-size: 16px; }
+#leiste-kekse { background: var(--papier); color: var(--text); padding: 3px 10px; border-radius: 4px; border: 2px solid #000; }
+#leiste-kekse.wackeln { animation: hopsen .4s; }
+#btn-menue { background: var(--braun); border: 2px solid #000; border-radius: 4px; color: var(--papier); width: 40px; height: 34px; font-size: 18px; }
+
+/* ---------- Bildschirme ---------- */
+#buehne { flex: 1; position: relative; overflow: hidden; }
+.screen { position: absolute; inset: 0; display: none; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 14px calc(18px + var(--unten)); }
+.screen.aktiv { display: block; }
+
+/* ---------- Knöpfe ---------- */
+.btn {
+  display: inline-block; padding: 12px 18px; min-height: 48px;
+  border: 3px solid #000; border-radius: 6px;
+  background: var(--papier2); color: var(--text); font-weight: 700;
+  box-shadow: 0 4px 0 #000; position: relative; top: 0;
+}
+.btn:active { top: 3px; box-shadow: 0 1px 0 #000; }
+.btn.haupt { background: var(--rot); color: #fff; }
+.btn.rot { background: var(--rot); color: #fff; }
+.btn.zweit { background: var(--papier2); }
+.btn.breit { display: block; width: 100%; margin: 10px 0; }
+.btn.klein { min-height: 38px; padding: 6px 12px; font-size: 15px; margin-top: 10px; }
+.btn:disabled { opacity: .45; }
+.mini { border: 2px solid #000; border-radius: 4px; background: var(--papier); padding: 6px 10px; font-size: 14px; font-weight: 700; min-width: 40px; min-height: 36px; }
+
+/* ---------- Titel ---------- */
+#s-titel { display: none; text-align: center; color: var(--papier);
+  background: radial-gradient(circle at 50% 30%, #3a2a66, var(--nacht) 70%); }
+#s-titel.aktiv { display: flex; flex-direction: column; justify-content: center; }
+#s-titel.dunkel .titel-knoepfe { visibility: hidden; }
+.titel-box { margin: 0 auto 26px; padding: 22px 16px; border: 4px solid #000; background: var(--braun); box-shadow: 0 6px 0 #000; max-width: 360px; width: 100%; }
+.titel-deko { font-size: 46px; letter-spacing: 6px; }
+.titelbild { width: 100%; image-rendering: auto; display: block; }
+/* echtes Titelbild: enthält den Schriftzug schon, Text nur für Screenreader */
+.titel-box.mit-bild { padding: 0; max-width: 440px; overflow: hidden; }
+.nur-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.titel-klein { font-size: 16px; opacity: .9; margin-top: 8px; }
+.titel-gross { font-size: 44px; margin: 4px 0; color: var(--gold); text-shadow: 3px 3px 0 #000; letter-spacing: 1px; }
+.titel-sub { font-size: 14px; opacity: .85; }
+.titel-knoepfe { max-width: 360px; width: 100%; margin: 0 auto; }
+.titel-fuss { font-size: 12px; opacity: .5; margin-top: 16px; }
+
+/* ---------- Figurenwahl ---------- */
+.auswahl-titel { color: var(--gold); text-align: center; margin: 4px 0 14px; text-shadow: 2px 2px 0 #000; }
+.figuren { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.figur-karte { background: var(--papier); border: 4px solid; border-radius: 6px; padding: 6px 4px; box-shadow: 0 4px 0 #000; }
+.figur-karte img { width: 100%; aspect-ratio: 1; image-rendering: auto; display: block; border-radius: 3px; }
+.figur-karte b { display: block; margin-top: 4px; font-size: 15px; }
+.figur-info { text-align: center; }
+.figur-info img { width: 120px; height: 120px; image-rendering: auto; border: 3px solid #000; border-radius: 6px; }
+.figur-info h3 { margin: 8px 0 4px; }
+
+/* ---------- Editor ---------- */
+.editor-bild { display: block; width: 96px; height: 96px; margin: 0 auto 10px; image-rendering: auto; border: 3px solid #000; }
+.editor-liste { background: var(--papier); border: 3px solid #000; border-radius: 6px; padding: 6px 10px; }
+.editor-zeile { display: flex; align-items: center; gap: 6px; padding: 5px 0; border-bottom: 1px dashed #c8b48a; }
+.editor-zeile:last-child { border-bottom: 0; }
+.editor-name { flex: 1; font-size: 14px; font-weight: 700; }
+.editor-wert { width: 108px; text-align: center; font-size: 13px; }
+#s-editor .zaehler { color: var(--papier); }
+
+/* ---------- Karte ---------- */
+#s-karte.aktiv { display: flex; flex-direction: column; padding: 6px 6px calc(8px + var(--unten)); overflow: hidden; }
+#karte-box { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+#karte { display: block; image-rendering: pixelated; touch-action: none; border: 3px solid #000; }
+#karte-info { color: var(--papier); text-align: center; font-size: 14px; padding: 6px 4px 0; min-height: 26px; }
+#btn-finale { margin: 6px auto 0; display: block; width: 100%; }
+
+/* ---------- Dialog ---------- */
+#dialog {
+  position: absolute; left: 8px; right: 8px; bottom: calc(10px + var(--unten)); z-index: 20;
+  display: flex; gap: 10px; align-items: flex-start;
+  background: var(--papier); border: 4px solid #000; border-radius: 8px; padding: 10px;
+  box-shadow: 0 6px 0 rgba(0,0,0,.6); min-height: 120px; animation: reinrutschen .2s;
+}
+#dialog-bild { width: 86px; height: 86px; flex: none; image-rendering: auto; border: 3px solid #000; border-radius: 4px; background: #fff; }
+#dialog-inhalt { flex: 1; min-width: 0; }
+#dialog-name { display: inline-block; color: #fff; font-weight: 800; padding: 1px 10px; border: 2px solid #000; border-radius: 3px; font-size: 15px; margin-bottom: 4px; text-shadow: 1px 1px 0 #000; }
+#dialog-text { font-size: 17px; min-height: 52px; white-space: pre-wrap; }
+#dialog-weiter { text-align: right; font-size: 12px; animation: blinken 1s infinite; }
+#dialog.erzaehler { background: #2d2440; color: var(--papier); }
+#dialog.erzaehler #dialog-text { font-style: italic; }
+
+/* ---------- Modal ---------- */
+#modal { position: absolute; inset: 0; z-index: 30; background: rgba(10,5,20,.7); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal-box { background: var(--papier); border: 4px solid #000; border-radius: 8px; padding: 16px; width: 100%; max-width: 440px; max-height: 88%; overflow-y: auto; box-shadow: 0 6px 0 #000; animation: aufploppen .18s; }
+.modal-box h3 { margin: 4px 0 10px; }
+.knoepfe { display: flex; gap: 10px; margin-top: 14px; }
+.knoepfe .btn { flex: 1; }
+
+/* ---------- Toast ---------- */
+#toast { position: absolute; top: 64px; left: 50%; transform: translate(-50%, -20px); z-index: 40; opacity: 0; pointer-events: none;
+  background: #000; color: #fff; padding: 8px 16px; border-radius: 20px; font-weight: 800; transition: .2s; white-space: nowrap; }
+#toast.zeigen { opacity: 1; transform: translate(-50%, 0); }
+#toast.gut { background: var(--gruen); }
+#toast.schlecht { background: var(--rot); }
+
+#laden { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--papier); font-size: 20px; background: var(--nacht); z-index: 50; }
+#quer { display: none; }
+@media (orientation: landscape) and (max-height: 500px) {
+  #quer { display: flex; position: fixed; inset: 0; z-index: 100; background: var(--nacht); color: var(--papier); align-items: center; justify-content: center; font-size: 22px; }
+}
+
+/* ---------- Quest-Szene ---------- */
+.szene-bild { position: relative; height: 170px; border: 4px solid #000; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 0 #000; }
+.szene-ort { position: absolute; top: 0; left: 0; right: 0; background: rgba(0,0,0,.65); color: var(--gold); font-weight: 800; padding: 6px 10px; }
+.szene-deko { position: absolute; left: 12px; bottom: 14px; font-size: 40px; letter-spacing: 4px; }
+.szene-figur { position: absolute; right: 10px; bottom: 10px; width: 84px; height: 84px; image-rendering: auto; border: 3px solid #000; border-radius: 4px; }
+.szene-liste { margin: 14px 0 4px; }
+.szene-raetsel { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; margin-bottom: 10px;
+  background: var(--papier); border: 3px solid #000; border-radius: 6px; padding: 10px; box-shadow: 0 4px 0 #000; }
+.szene-raetsel:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
+.szene-frage { flex: none; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; background: var(--gold); border: 3px solid #000; border-radius: 50%; font-weight: 900; font-size: 22px; }
+.szene-raetsel.geloest .szene-frage { background: var(--gruen); color: #fff; }
+.szene-raetsel.bonus { background: #e4eefa; }
+.szene-text { flex: 1; display: flex; flex-direction: column; }
+.szene-text small { font-size: 12px; opacity: .7; }
+.szene-wert { font-weight: 700; font-size: 14px; }
+
+/* ---------- Rätsel ---------- */
+.raetsel-kopf { display: flex; justify-content: space-between; align-items: center; color: var(--papier); margin-bottom: 8px; }
+.raetsel-nr { background: var(--rot); color: #fff; font-weight: 900; padding: 4px 12px; border: 3px solid #000; border-radius: 4px; letter-spacing: 1px; }
+.raetsel-wert { font-weight: 800; }
+.raetsel-karte { background: var(--papier); border: 4px solid #000; border-radius: 8px; padding: 14px; box-shadow: 0 5px 0 #000; }
+.raetsel-titel { font-size: 21px; margin: 0 0 10px; }
+.schild { display: inline-block; vertical-align: middle; margin-left: 8px; font-size: 11px; padding: 2px 6px; border-radius: 3px; background: #888; color: #fff; text-transform: uppercase; letter-spacing: .5px; }
+.schild.gruen { background: var(--gruen); }
+.absaetze p { margin: 0 0 8px; }
+.tafel { font-family: "Courier New", monospace; font-weight: 800; font-size: 22px; text-align: center; background: #fff; border: 3px solid #000; border-radius: 4px; padding: 10px; margin-bottom: 12px; letter-spacing: 3px; }
+.tafel.lang { font-size: 16px; letter-spacing: 0; text-align: left; }
+.raetsel-bereich { margin-top: 12px; }
+.raetsel-knoepfe { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.raetsel-knoepfe .btn { flex: 1; padding-left: 8px; padding-right: 8px; font-size: 15px; }
+.raetsel-knoepfe .btn.haupt { flex-basis: 100%; order: -1; font-size: 17px; }
+.hinweis-klein { font-size: 14px; opacity: .75; margin: 6px 0; }
+.hinweis-klein.mitte { text-align: center; color: var(--papier); }
+
+.optionen { display: flex; flex-direction: column; gap: 8px; }
+.option { display: flex; align-items: center; gap: 10px; text-align: left; background: #fff; border: 3px solid #000; border-radius: 6px; padding: 10px 12px; min-height: 50px; font-size: 16px; }
+.option.gewaehlt { background: var(--gold); }
+.buchstabe { flex: none; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: var(--braun); color: #fff; border-radius: 4px; font-weight: 800; }
+
+.eingabe-zeile { display: flex; align-items: center; gap: 10px; }
+.eingabe { flex: 1; min-width: 0; font-size: 22px; font-weight: 700; padding: 10px 12px; border: 3px solid #000; border-radius: 6px; background: #fff; text-align: center; }
+.einheit { font-weight: 800; font-size: 18px; }
+
+.pool { display: flex; flex-wrap: wrap; gap: 8px; min-height: 52px; padding: 8px; border: 3px dashed #b89a68; border-radius: 6px; margin-bottom: 10px; }
+.pool-hinweis { font-size: 13px; opacity: .6; align-self: center; }
+.chip { background: #fff; border: 3px solid #000; border-radius: 6px; padding: 8px 12px; font-weight: 700; box-shadow: 0 3px 0 #000; min-height: 44px; }
+.plaetze { display: flex; flex-direction: column; gap: 6px; }
+.platz { display: flex; align-items: center; gap: 10px; background: #fff; border: 3px solid #000; border-radius: 6px; padding: 6px 10px; min-height: 46px; text-align: left; }
+.platz.leer { background: #f0e6cc; border-style: dashed; }
+.platz-label { flex: none; min-width: 64px; font-size: 13px; font-weight: 800; color: var(--braun); }
+.platz-inhalt { font-weight: 700; }
+.platz-leer { opacity: .4; }
+
+.bildfeld { position: relative; border: 3px solid #000; border-radius: 6px; overflow: hidden; }
+.bild-titel { font-weight: 800; font-size: 13px; margin: 8px 0 4px; text-transform: uppercase; color: var(--braun); }
+.objekt { position: absolute; white-space: nowrap; transform: translate(-50%, -50%); font-size: 34px; line-height: 1; background: none; border: 3px solid transparent; border-radius: 50%; padding: 4px; }
+.objekt.markiert { border-color: var(--rot); background: rgba(255,255,255,.6); }
+.objekt.gefunden { border-color: var(--gruen); background: rgba(255,255,255,.75); }
+.objekt.gefunden::after { content: '✓'; position: absolute; right: -6px; top: -8px; font-size: 16px; color: #fff; background: var(--gruen); border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; }
+.blinken .objekt { animation: funkeln 1.6s infinite; }
+.zaehler { text-align: center; font-weight: 700; font-size: 14px; margin-top: 8px; }
+
+.gitter { display: grid; gap: 3px; }
+.gitter-label { display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: var(--braun); }
+.gitter-feld { aspect-ratio: 1; background: #f8f0dc; border: 2px solid #000; border-radius: 3px; font-size: 22px; padding: 0; }
+.gitter-feld.gewaehlt { background: var(--gold); outline: 3px solid var(--rot); }
+
+.becher-reihe { display: flex; justify-content: center; align-items: flex-end; gap: 22px; min-height: 170px; }
+.becher-spalte { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.becher { position: relative; width: 72px; border: 3px solid #000; border-top: 0; border-radius: 0 0 10px 10px; background: rgba(255,255,255,.7); padding: 0; overflow: hidden; }
+.becher.gewaehlt { outline: 4px solid var(--gold); }
+.fluessigkeit { position: absolute; left: 0; right: 0; bottom: 0; background: #57b8e0; transition: height .3s; }
+.becher-menge { position: absolute; left: 0; right: 0; top: 4px; font-weight: 900; font-size: 15px; text-align: center; }
+.becher-kap { font-size: 12px; font-weight: 700; }
+.becher-knoepfe { display: flex; flex-direction: column; gap: 4px; }
+.becher-knoepfe .mini { font-size: 12px; padding: 4px 6px; }
+
+.eisfeld { display: grid; gap: 2px; background: #6aa8c8; border: 4px solid #000; border-radius: 6px; padding: 3px; touch-action: none; max-width: 320px; margin: 0 auto; }
+.eis { aspect-ratio: 1; background: #e8f6ff; display: flex; align-items: center; justify-content: center; font-size: 26px; border-radius: 3px; }
+.eis.stein { background: #9aa6ae; }
+.pfeile { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 12px; }
+.pfeil-reihe { display: flex; gap: 6px; }
+.pfeil { width: 58px; height: 52px; font-size: 24px; background: var(--papier2); border: 3px solid #000; border-radius: 6px; box-shadow: 0 3px 0 #000; }
+.pfeil:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
+
+.ergebnis { text-align: center; }
+.ergebnis-gross { font-size: 30px; font-weight: 900; text-align: center; margin-bottom: 8px; letter-spacing: 1px; }
+.ergebnis.richtig .ergebnis-gross { color: var(--gruen); }
+.ergebnis.falsch .ergebnis-gross { color: var(--rot); }
+.belohnung { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+.ergebnis .absaetze { text-align: left; }
+
+.tipp { display: block; width: 100%; text-align: left; padding: 10px; border: 3px solid #000; border-radius: 6px; margin-bottom: 8px; font-size: 15px; }
+.tipp.offen { background: #fff8d8; }
+.tipp.kaufen { background: var(--gold); font-weight: 800; }
+.tipp.zu { background: #ddd; opacity: .6; }
+
+/* ---------- Hinweiskarte ---------- */
+.hinweiskarte { background: #fffaf0; border: 4px double var(--braun); border-radius: 6px; padding: 14px; text-align: center; box-shadow: inset 0 0 0 3px #f0e0b8; }
+.hinweiskarte.neu { animation: aufploppen .4s; }
+.hk-kopf { font-weight: 900; color: var(--rot); letter-spacing: 2px; text-transform: uppercase; font-size: 14px; }
+.hk-von { font-size: 13px; opacity: .7; margin-bottom: 8px; }
+.hk-titel { font-weight: 900; font-size: 19px; margin-bottom: 6px; }
+.hk-text { font-size: 18px; }
+.hk-fuss { font-size: 12px; opacity: .65; margin-top: 10px; font-style: italic; }
+.hinweiskarte.mini { text-align: left; margin-bottom: 8px; }
+.notizen { width: 100%; font: inherit; font-size: 16px; border: 3px solid #000; border-radius: 6px; padding: 8px; background: #fff; }
+.hilfe li { margin-bottom: 6px; }
+
+/* ---------- Finale ---------- */
+.finale-kopf { text-align: center; color: var(--papier); margin-bottom: 12px; }
+.finale-teil { display: inline-block; background: var(--rot); color: #fff; font-weight: 900; padding: 3px 12px; border: 3px solid #000; border-radius: 4px; letter-spacing: 1px; font-size: 14px; }
+.finale-kopf h2 { margin: 10px 0 0; color: var(--gold); text-shadow: 2px 2px 0 #000; }
+.verdaechtige { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.verdaechtig { background: var(--papier); border: 3px solid #000; border-radius: 6px; padding: 4px; font-size: 12px; font-weight: 700; }
+.verdaechtig img { width: 100%; aspect-ratio: 1; image-rendering: auto; display: block; border-radius: 3px; }
+.verdaechtig.gewaehlt { background: var(--rot); color: #fff; outline: 3px solid var(--gold); }
+#s-finale .optionen { margin-bottom: 8px; }
+
+/* ---------- Ende ---------- */
+.unterm-bett { margin-top: 20px; text-align: center; }
+.bett { font-size: 120px; line-height: 1; }
+.versteck { background: #120c1e; border: 4px solid #000; border-radius: 8px; padding: 14px; margin-top: -20px; }
+.akira { width: 90px; height: 90px; image-rendering: auto; animation: zittern .15s infinite; border: 3px solid #000; }
+.festmahl { font-size: 34px; letter-spacing: 3px; margin-top: 6px; }
+.brief { background: #fffaf0; border: 4px solid #000; border-radius: 8px; padding: 18px; text-align: center; margin-top: 10px; box-shadow: 0 5px 0 #000; }
+.brief-bild { width: 96px; height: 96px; image-rendering: auto; border: 3px solid #000; border-radius: 6px; }
+.brief-kopf { font-weight: 900; color: var(--rot); margin: 10px 0; }
+.brief-text { font-size: 18px; white-space: pre-wrap; text-align: left; }
+.brief-text.todo { background: #ffe6a0; border: 2px dashed #b88a00; padding: 8px; border-radius: 4px; font-family: monospace; font-size: 15px; }
+.brief-extra { margin-top: 14px; padding: 10px; background: #e8f4e0; border: 2px solid var(--gruen); border-radius: 6px; font-weight: 700; }
+.schluss { text-align: center; color: var(--papier); padding-top: 10px; }
+.schluss h1 { color: var(--gold); text-shadow: 3px 3px 0 #000; font-size: 28px; }
+.gruppenbild { width: 100%; border: 4px solid #000; border-radius: 8px; image-rendering: pixelated; }
+.gruppenbild.platzhalter { background: var(--braun); padding: 50px 10px; font-size: 20px; font-weight: 800; display: flex; flex-direction: column; gap: 8px; }
+.endstand { font-size: 20px; font-weight: 800; margin-bottom: 14px; }
+
+/* ---------- Animationen ---------- */
+.wackeln { animation: wackeln .35s; }
+@keyframes wackeln { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.objekt.wackeln { animation: wackelnObjekt .35s; }
+@keyframes wackelnObjekt { 0%,100% { transform: translate(-50%,-50%); } 25% { transform: translate(calc(-50% - 6px),-50%); } 75% { transform: translate(calc(-50% + 6px),-50%); } }
+@keyframes hopsen { 50% { transform: scale(1.3); } }
+@keyframes blinken { 50% { opacity: .2; } }
+@keyframes funkeln { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes reinrutschen { from { transform: translateY(30px); opacity: 0; } }
+@keyframes aufploppen { from { transform: scale(.85); opacity: 0; } }
+@keyframes zittern { 0%,100% { transform: translateX(0); } 50% { transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- Keksdose ---------- */
+.raetsel-karte.dose { text-align: center; }
+.dose-bild { font-size: 72px; line-height: 1; }
+.dose-eigene { font-weight: 800; font-size: 20px; margin: 6px 0 4px; }
+.dose-feld { display: flex; align-items: center; gap: 10px; margin: 10px 0; text-align: left; font-weight: 700; }
+.dose-feld span { flex: 1; }
+.dose-feld .eingabe { flex: none; width: 110px; }
+.dose-ziel { font-weight: 800; color: var(--rot); margin-top: 6px; }
+.dose-ergebnis { margin-top: 14px; padding: 10px; border: 3px solid #000; border-radius: 6px; font-weight: 800; color: #fff; }
+.dose-ergebnis.gut { background: var(--gruen); }
+.dose-ergebnis.schlecht { background: var(--rot); }
+
+/* ---------- Kampfbild (Monster-Duell) ---------- */
+.kampf { position: relative; height: 190px; margin: 0 0 12px; border: 3px solid #000; border-radius: 6px; overflow: hidden;
+  background: linear-gradient(#cfe8f7 0 55%, #9fd07a 55% 100%); }
+.kampf-bild { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* echtes Kampfbild (4:3) ganz zeigen, nicht beschneiden */
+.kampf.mit-bild { height: auto; background: #000; }
+.kampf.mit-bild .kampf-bild { height: auto; }
+.kampf-monster { position: absolute; font-size: 58px; line-height: 1; }
+.kampf-monster.gegner { right: 22px; top: 34px; }
+.kampf-monster.eigen { left: 22px; bottom: 14px; font-size: 70px; transform: scaleX(-1); }
+.kampf-info { position: absolute; background: #fffbe8; border: 2px solid #000; border-radius: 6px; padding: 4px 8px; font-size: 13px; min-width: 120px; }
+.kampf-info.gegner { left: 8px; top: 8px; }
+.kampf-info.eigen { right: 8px; bottom: 26px; }
+.kampf-typen { display: flex; gap: 4px; margin: 3px 0; }
+.kampf-typen span { background: #5a3a20; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 11px; font-weight: 700; }
+.kp { height: 6px; background: #ddd; border: 1px solid #000; border-radius: 3px; margin-top: 3px; }
+.kp i { display: block; height: 100%; width: 100%; background: var(--gruen); border-radius: 2px; }
+.kampf-hinweis { position: absolute; left: 6px; bottom: 3px; font-size: 10px; color: #2b4a1a; }
+
+/* ---------- Ergebnis nach dem Rätsel: Wichtiges hervorheben ---------- */
+.erg-wichtig { margin: 10px 0; padding: 10px 12px; background: #ffd84a; border: 3px solid #000; border-radius: 6px; text-align: left; font-weight: 800; font-size: 17px; line-height: 1.35; box-shadow: 3px 3px 0 #000; animation: wichtigPuls 1.2s ease-in-out 2; }
+.erg-wichtig-kopf { font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: #7a2f2f; margin-bottom: 4px; }
+@keyframes wichtigPuls { 50% { transform: scale(1.03); } }
+.erg-spruch { margin: 10px 0; padding: 8px 12px; background: #fffbe8; border: 2px solid #000; border-radius: 14px 14px 14px 2px; text-align: left; font-size: 16px; font-style: italic; }
+.erg-spruch b { font-style: normal; }
+.erg-loesung { margin-top: 10px; text-align: left; font-size: 14px; opacity: .85; }
+.erg-loesung-kopf { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 2px; }
+.knoepfe .btn:disabled { opacity: .5; }
+
+/* Szenenbilder im Finale und Ende (assets/ui/*.jpg) */
+.szenenbild { display: block; width: 100%; height: auto; border: 4px solid #000; border-radius: 8px; margin: 10px 0; }
+
+/* Ende: Akira-Bild wackelt und klappt zum Endbild um */
+.ende-karte { perspective: 1200px; margin: 10px 0 16px; }
+.ende-innen { position: relative; width: 100%; aspect-ratio: 16 / 10; transform-style: preserve-3d; transition: transform .8s ease-in-out; }
+.ende-karte.umgedreht .ende-innen { transform: rotateY(180deg); }
+.ende-seite { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 4px solid #000; border-radius: 8px; overflow: hidden; background: #120c1e; }
+.ende-seite img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ende-seite.hinten { transform: rotateY(180deg); }
+.karte-ersatz { height: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 48px; }
+.karte-ersatz .akira { width: 96px; height: 96px; }
+.ende-karte.wackelt .ende-innen { animation: akira-wackelt .35s ease-in-out 4; }
+@keyframes akira-wackelt {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-6px) rotate(-2deg); }
+  75% { transform: translateX(6px) rotate(2deg); }
+}
+.frohe-weihnachten { display: block; width: 100%; border: 4px solid #000; border-radius: 10px; padding: 18px 12px; margin-top: 4px; cursor: pointer; box-shadow: 0 6px 0 #000; color: #fff; animation: aufploppen .3s; font: inherit; }
+.frohe-weihnachten.gut { background: var(--gruen); }
+.frohe-weihnachten.schlecht { background: var(--rot); }
+.fw-titel { font-size: 34px; font-weight: 900; color: var(--gold); text-shadow: 3px 3px 0 #000; line-height: 1.1; }
+.fw-unter { font-size: 20px; font-weight: 800; margin-top: 8px; }
+.fw-tipp { font-size: 14px; opacity: .85; margin-top: 10px; }
+.brief-overlay { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.7); display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+.umschlag { background: #fffaf0; border: 4px solid #000; border-radius: 10px; padding: 26px 30px; box-shadow: 0 6px 0 #000; cursor: pointer; font: inherit; animation: aufploppen .3s, umschlag-wippt 1.6s ease-in-out .3s infinite; }
+.umschlag-symbol { font-size: 80px; line-height: 1; }
+.umschlag-text { font-size: 24px; font-weight: 900; color: var(--rot); margin-top: 8px; }
+.umschlag .fw-tipp { color: #000; }
+@keyframes umschlag-wippt { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) scale(1.03); } }
+.brief-overlay .brief { width: 100%; max-width: 440px; max-height: 100%; overflow-y: auto; margin: 0; animation: aufploppen .25s; }
+.brief-gruss { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: 14px 0 12px; }
+.brief-unterschrift { font-family: 'Brush Script MT', 'Segoe Script', cursive; font-size: 26px; color: #3a2418; }
+.brief-kiki { width: 96px; height: 96px; }
+
+/* Abspann */
+.abspann { position: fixed; inset: 0; z-index: 40; background: #0d0a16; color: #fff; overflow-y: auto; -webkit-overflow-scrolling: touch; animation: aufploppen .3s; }
+.abspann-rolle { max-width: 480px; margin: 0 auto; padding: 0 18px; text-align: center; }
+.abspann-abstand { height: 70vh; }
+.abspann-abstand.klein { height: 30vh; }
+.abspann-gross { font-size: 30px; font-weight: 900; color: var(--gold); text-shadow: 3px 3px 0 #000; line-height: 1.15; margin: 20px 0 6px; }
+.abspann-gross.klein { font-size: 26px; margin: 50px 0 60px; }
+.abspann-sub { font-size: 17px; opacity: .85; margin-bottom: 60px; }
+.abspann-block { margin: 0 0 40px; }
+.abspann-titel { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-bottom: 6px; }
+.abspann-titel.mitte { margin-top: 20px; font-size: 16px; opacity: .9; }
+.abspann-name { font-size: 22px; font-weight: 800; }
+.abspann-tipp { font-size: 13px; opacity: .65; margin: 6px 0 14px; }
+.abspann-galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-bottom: 26px; }
+.abspann-bild { display: block; background: #1d1630; border: 3px solid #000; border-radius: 8px; overflow: hidden; color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; }
+.abspann-bild img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #fff; }
+.abspann-bild span { display: block; padding: 6px 4px; }
+.abspann .btn { margin-bottom: 10px; }
+
+/* Brief mit Passwort */
+.brief-text.geheim { text-align: center; }
+.geheim-frage { font-weight: 800; margin-bottom: 10px; }
+.geheim-feld { display: block; width: 100%; max-width: 220px; margin: 0 auto 12px; padding: 10px; font-size: 24px; text-align: center; letter-spacing: 2px; border: 3px solid #000; border-radius: 6px; font-family: monospace; }
+.geheim-feld.wackeln { animation: geheimWackeln .3s; }
+@keyframes geheimWackeln { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.geheim-nochmal { margin-top: 12px; font-size: 14px; }

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1230">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Kiki und das Geheimnis von Hotel Ela</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="leiste" hidden>
+      <span id="leiste-figur"></span>
+      <span id="leiste-kekse">🍪 0</span>
+      <button id="btn-menue" aria-label="Menü">☰</button>
+    </header>
+
+    <main id="buehne">
+      <section id="s-titel" class="screen"></section>
+      <section id="s-auswahl" class="screen"></section>
+      <section id="s-editor" class="screen"></section>
+      <section id="s-karte" class="screen">
+        <div id="karte-box"><canvas id="karte"></canvas></div>
+        <div id="karte-info"></div>
+        <button id="btn-finale" class="btn haupt" hidden>🔎 Zum Finale</button>
+      </section>
+      <section id="s-szene" class="screen"></section>
+      <section id="s-raetsel" class="screen"></section>
+      <section id="s-finale" class="screen"></section>
+      <section id="s-ende" class="screen"></section>
+    </main>
+
+    <div id="dialog" hidden>
+      <img id="dialog-bild" alt="">
+      <div id="dialog-inhalt">
+        <div id="dialog-name"></div>
+        <div id="dialog-text"></div>
+        <div id="dialog-weiter">▼</div>
+      </div>
+    </div>
+
+    <div id="modal" hidden><div class="modal-box"></div></div>
+    <div id="toast"></div>
+    <div id="laden">Lädt … 🍪</div>
+  </div>
+  <div id="quer">📱 Bitte das Handy hochkant halten</div>
+
+  <!-- Inhalte (Texte, Rätsel, Einstellungen) – hier kann Kiki ändern -->
+  <script src="data/einstellungen.js"></script>
+  <script src="data/figuren.js"></script>
+  <script src="data/karte.js"></script>
+  <script src="data/dialoge.js"></script>
+  <script src="data/quests.js"></script>
+  <script src="data/raetsel.js"></script>
+  <script src="data/finale.js"></script>
+  <!-- Spiel-Code -->
+  <script>window.SPIEL.version = '1.0';</script>
+  <script src="js/basis.js"></script>
+  <script src="js/grafik.js"></script>
+  <script src="js/dialog.js"></script>
+  <script src="js/karte.js"></script>
+  <script src="js/raetsel.js"></script>
+  <script src="js/quest.js"></script>
+  <script src="js/finale.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
